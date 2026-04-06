@@ -1,0 +1,56 @@
+modules = ["nodejs-20", "web"]
+[agent]
+expertMode = true
+integrations = ["javascript_database:1.0.0"]
+
+[nix]
+channel = "stable-25_05"
+
+[deployment]
+deploymentTarget = "autoscale"
+run = ["node", "dist/index.cjs"]
+build = ["npm", "run", "build"]
+
+[workflows]
+runButton = "Project"
+
+[[workflows.workflow]]
+name = "Project"
+mode = "parallel"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "workflow.run"
+args = "Start application"
+
+[[workflows.workflow]]
+name = "Start application"
+author = "agent"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "npm run dev"
+waitForPort = 5000
+
+[userenv]
+
+[userenv.shared]
+SUPABASE_URL = "https://doibizkorwxgmdobwwfw.supabase.co"
+SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvaWJpemtvcnd4Z21kb2J3d2Z3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwNTc4NjgsImV4cCI6MjA3NjYzMzg2OH0.xkp4RJ71nuu_NYUNKz2njliXqlmCX_gV8MGUjKSWonw"
+VITE_SUPABASE_URL = "https://doibizkorwxgmdobwwfw.supabase.co"
+VITE_SUPABASE_PUBLISHABLE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRvaWJpemtvcnd4Z21kb2J3d2Z3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjEwNTc4NjgsImV4cCI6MjA3NjYzMzg2OH0.xkp4RJ71nuu_NYUNKz2njliXqlmCX_gV8MGUjKSWonw"
+SERVER_PORT = "3001"
+PAYPAL_ENV = "live"
+VITE_PAYPAL_CLIENT_ID = "AYSUnpXt1iFhJUn49APltJ8xsY2PqX30uiM0VrpOgY1WURYHg_89KhGk9DNZD_j8IUTevcUOhV3mIy1g"
+
+[[ports]]
+localPort = 3001
+externalPort = 3001
+
+[[ports]]
+localPort = 5000
+externalPort = 80
+
+[[ports]]
+localPort = 5001
+externalPort = 3000
